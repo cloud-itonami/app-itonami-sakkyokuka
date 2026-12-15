@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-sakkyokuka
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.sakkyokukastudio.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-sakkyokuka")
+  (:iri-base "https://itonami.cloud/ns/sakkyokuka-studio#")
+
+  (class :sakkyokuka-studio/SakkyokukaWork
+    (:extends [:kotoba/Resource])
+    (:implements [:sakkyokuka-studio/DomainGovernedArtifact])
+    (:primary-key :sakkyokuka-studio/workId)
+    (:required [:sakkyokuka-studio/workId :sakkyokuka-studio/title :sakkyokuka-studio/genre :sakkyokuka-studio/creationDate :sakkyokuka-studio/durationSeconds :sakkyokuka-studio/isRegistered :sakkyokuka-studio/commissionId])
+    (:invariant "Every SakkyokukaWork must have at least one associated SakkyokukaRightsHolding before it can be linked to a commission.")
+    (:meaning "Authoritative ledger of all works the studio owns or manages, sourced from resources/works.edn."))
+
+  (class :sakkyokuka-studio/SakkyokukaRightsHolding
+    (:extends [:kotoba/Resource])
+    (:implements [:sakkyokuka-studio/DomainGovernedArtifact])
+    (:primary-key :sakkyokuka-studio/holdingId)
+    (:required [:sakkyokuka-studio/holdingId :sakkyokuka-studio/rightType :sakkyokuka-studio/territory :sakkyokuka-studio/startDate :sakkyokuka-studio/endDate :sakkyokuka-studio/isExclusive :sakkyokuka-studio/workId])
+    (:invariant "A SakkyokukaRightsHolding cannot be linked to a SakkyokukaDelivery whose licenseScope exceeds the holding's territory or rightType.")
+    (:meaning "Tracks what rights the studio actually holds, serving as the input to craft-layer judgment (ongaku.rights)."))
+
+  (class :sakkyokuka-studio/SakkyokukaDelivery
+    (:extends [:kotoba/Resource])
+    (:implements [:sakkyokuka-studio/DomainGovernedArtifact])
+    (:primary-key :sakkyokuka-studio/deliveryId)
+    (:required [:sakkyokuka-studio/deliveryId :sakkyokuka-studio/recipientName :sakkyokuka-studio/deliveryDate :sakkyokuka-studio/format :sakkyokuka-studio/licenseScope :sakkyokuka-studio/isConfirmed :sakkyokuka-studio/workId :sakkyokuka-studio/holdingId])
+    (:invariant "A SakkyokukaCommission cannot transition to 'matched' status unless all requestedRights are covered by existing SakkyokukaRightsHoldings on")
+    (:meaning "Bridges incoming commissions to the rights ledger, determining whether the studio can fulfill a request."))
+
+  (class :sakkyokuka-studio/SakkyokukaCommission
+    (:extends [:kotoba/Resource])
+    (:implements [:sakkyokuka-studio/DomainGovernedArtifact])
+    (:primary-key :sakkyokuka-studio/commissionId)
+    (:required [:sakkyokuka-studio/commissionId :sakkyokuka-studio/requesterName :sakkyokuka-studio/requestedRights :sakkyokuka-studio/deadline :sakkyokuka-studio/budgetAmount :sakkyokuka-studio/status])
+    (:invariant "A SakkyokukaDelivery must reference a SakkyokukaRightsHolding that is still active (endDate is null or after deliveryDate).")
+    (:meaning "Records outbound deliveries and their confirmation status, forming the audit trail of what has been handed off."))
+
+  (class :sakkyokuka-studio/SakkyokukaStudioSession
+    (:extends [:kotoba/Resource])
+    (:implements [:sakkyokuka-studio/DomainGovernedArtifact])
+    (:primary-key :sakkyokuka-studio/sessionId)
+    (:required [:sakkyokuka-studio/sessionId :sakkyokuka-studio/sessionDate :sakkyokuka-studio/sessionType :sakkyokuka-studio/notes :sakkyokuka-studio/isCompleted :sakkyokuka-studio/workId])
+    (:invariant "A SakkyokukaStudioSession must be linked to exactly one SakkyokukaWork and cannot be created for a work with no rights holdings.")
+    (:meaning "Captures studio production activity linked to works, providing context for rights derivation and craft-layer traceability."))
+
+  (relation :sakkyokuka-studio/workHasRightsHolding
+    (:from :sakkyokuka-studio/SakkyokukaWork)
+    (:to :sakkyokuka-studio/SakkyokukaRightsHolding)
+    (:foreign-key :sakkyokuka-studio/workId))
+
+  (relation :sakkyokuka-studio/workHasDelivery
+    (:from :sakkyokuka-studio/SakkyokukaWork)
+    (:to :sakkyokuka-studio/SakkyokukaDelivery)
+    (:foreign-key :sakkyokuka-studio/workId))
+
+  (relation :sakkyokuka-studio/commissionTargetsWork
+    (:from :sakkyokuka-studio/SakkyokukaCommission)
+    (:to :sakkyokuka-studio/SakkyokukaWork)
+    (:foreign-key :sakkyokuka-studio/commissionId))
+
+  (relation :sakkyokuka-studio/workHasStudioSession
+    (:from :sakkyokuka-studio/SakkyokukaWork)
+    (:to :sakkyokuka-studio/SakkyokukaStudioSession)
+    (:foreign-key :sakkyokuka-studio/workId))
+
+  (relation :sakkyokuka-studio/rightsHoldingCoversDelivery
+    (:from :sakkyokuka-studio/SakkyokukaRightsHolding)
+    (:to :sakkyokuka-studio/SakkyokukaDelivery)
+    (:foreign-key :sakkyokuka-studio/holdingId))
+
+  (action :sakkyokuka-studio/register-new-work
+    (:target :sakkyokuka-studio/SakkyokukaWork)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new musical work into the studio ledger with initial metadata and rights status."))
+
+  (action :sakkyokuka-studio/grant-rights-holding
+    (:target :sakkyokuka-studio/SakkyokukaRightsHolding)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new rights holding against an existing work, specifying scope, territory, and exclusivity."))
+
+  (action :sakkyokuka-studio/record-delivery
+    (:target :sakkyokuka-studio/SakkyokukaDelivery)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs an outbound delivery of a work artifact to a recipient, linking it to the relevant rights holding."))
+
+  (action :sakkyokuka-studio/match-commission-to-work
+    (:target :sakkyokuka-studio/SakkyokukaCommission)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Attempts to match an incoming commission against available works and rights holdings, updating commission status."))
+
+  (action :sakkyokuka-studio/log-studio-session
+    (:target :sakkyokuka-studio/SakkyokukaStudioSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a production session against a work, capturing type, date, and completion status."))
+
+)

@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-sakkyokuka-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiSakkyokuka",
+  "ontologySha256": "1f22a6d8e36682a5f7182605fd05751100a5512b8d659e95e9d40b100a507e87",
+  "ontologyMetadataSha256": "245562a7f14240045cdc647134e6a4650692bdbcd647509d628769ea1db3c6a9",
+  "sdkTreeSha256": "63db7a1098c74805a2eca9eb1afc3c76777ffa9d76147651e6541461ae58f218",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "f8ae5f11594c87c7bbdfebc098089bdfdd8c6a066d5b1fd8c7a337568f651b74"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "0a4d3ff7c528e00a74693435417cd1cba2d6fbaa156b9f6e3e842ee92e177a50"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "87cb0b755fe6c0268060e482a70b984378432db3be526e7836417d42e528fac8"
+    },
+    {
+      "path": "sdk/ontology/actions/grantRightsHolding.ts",
+      "sha256": "6b5d2adb0033fc69220accd2734bfa91268dfca34b9026cbfc6e6bb8eb3aaf40"
+    },
+    {
+      "path": "sdk/ontology/actions/logStudioSession.ts",
+      "sha256": "5c7fdd051300e44faeb8da50b69afadffcdc1c1c784d3e42b8b7abeb60026f78"
+    },
+    {
+      "path": "sdk/ontology/actions/matchCommissionToWork.ts",
+      "sha256": "d3ecf289c37ba4d63f6137c552be9880bfc16db10670cc8052ba2dadaf1f0c07"
+    },
+    {
+      "path": "sdk/ontology/actions/recordDelivery.ts",
+      "sha256": "7ee7fb1873e65729f1a295c7cf74a1068b0246069c380999c1bbdd9c9f83a5c9"
+    },
+    {
+      "path": "sdk/ontology/actions/registerNewWork.ts",
+      "sha256": "32de7de797901f76040abdb85218dcde10922155cd061faec3d6ae01f73e19f1"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "2248c2db1491e73ae73945317df4b2af58a1c81efaa203b4f391d54df5e19fb3"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "65ecf14281d512030a735b522616e0e2d5e443959bd019d9f05701407fc61888"
+    },
+    {
+      "path": "sdk/ontology/objects/SakkyokukaCommission.ts",
+      "sha256": "aea34bbb7e02cd2a4ffd5b281f0efca48f8a343179fe96672e3a5ebaf7667727"
+    },
+    {
+      "path": "sdk/ontology/objects/SakkyokukaDelivery.ts",
+      "sha256": "c89886facf607df84732ecb40f366a59c6e5a617a752a56a6b0faca0e9be5acd"
+    },
+    {
+      "path": "sdk/ontology/objects/SakkyokukaRightsHolding.ts",
+      "sha256": "9dc18ef69ab7841f6a922c881aee25fd8c7fa61ed75b24440353cfbcf51d91ad"
+    },
+    {
+      "path": "sdk/ontology/objects/SakkyokukaStudioSession.ts",
+      "sha256": "11ff48d3d7ba30d21aa5d275f332f6eae1b8ba4a114a1cbdd942795eee86693f"
+    },
+    {
+      "path": "sdk/ontology/objects/SakkyokukaWork.ts",
+      "sha256": "23866bbdaa3a95410dc5b88cff79d353f8d429fcdb5e4bc2d99a1bb63f1722a6"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
