@@ -11,17 +11,41 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace logStudioSession {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
+    durationMinutes: {
+      displayName: 'DurationMinutes';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    engineerName: {
+      displayName: 'EngineerName';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,10 +65,16 @@ export namespace logStudioSession {
       nullable: true;
       type: 'boolean';
     };
-    notes: {
-      displayName: 'Notes';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     sessionDate: {
@@ -52,12 +82,6 @@ export namespace logStudioSession {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    sessionId: {
-      displayName: 'SessionId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     sessionType: {
       displayName: 'SessionType';
@@ -77,21 +101,23 @@ export namespace logStudioSession {
       nullable: false;
       type: 'string';
     };
-    workId: {
-      displayName: 'WorkId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
   };
 
   /**
-   * Records a production session against a work, capturing type, date, and completion status.
+   * Logs a completed studio session including session type, duration, engineer, and completion status.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly durationMinutes: ActionParam.PrimitiveType<'integer'>;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly engineerName?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -99,25 +125,23 @@ export namespace logStudioSession {
 
     readonly isCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly notes: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sessionDate: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly sessionId: ActionParam.PrimitiveType<'string'>;
 
     readonly sessionType: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly workId?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a production session against a work, capturing type, date, and completion status.
+     * Logs a completed studio session including session type, duration, engineer, and completion status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: logStudioSession.Params,
@@ -132,29 +156,32 @@ export namespace logStudioSession {
 }
 
 /**
- * Records a production session against a work, capturing type, date, and completion status.
+ * Logs a completed studio session including session type, duration, engineer, and completion status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"integer">} durationMinutes
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} [engineerName]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isCompleted]
- * @param {ActionParam.PrimitiveType<"string">} notes
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} sessionDate
- * @param {ActionParam.PrimitiveType<"string">} sessionId
  * @param {ActionParam.PrimitiveType<"string">} sessionType
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [workId]
  */
 export interface logStudioSession extends ActionDefinition<logStudioSession.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'logStudioSession';
-    description: 'Records a production session against a work, capturing type, date, and completion status.';
+    description: 'Logs a completed studio session including session type, duration, engineer, and completion status.';
     displayName: 'Log Studio Session';
     modifiedEntities: {
       SakkyokukaStudioSession: {

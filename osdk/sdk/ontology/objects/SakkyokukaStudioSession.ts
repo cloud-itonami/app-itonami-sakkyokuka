@@ -17,24 +17,34 @@ import type {
 
 export namespace SakkyokukaStudioSession {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'durationMinutes'
     | 'egressPermitted'
+    | 'engineerName'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isCompleted'
-    | 'notes'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sessionDate'
-    | 'sessionId'
     | 'sessionType'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'workId';
+    | 'validationDigest';
 
   export interface Links {
     readonly parentWork: $SingleLinkAccessor<SakkyokukaWork>;
+    readonly relatedWorks: SakkyokukaWork.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,9 +54,27 @@ export namespace SakkyokukaStudioSession {
     /**
      *   property status: active
      *
+     *   display name: 'DurationMinutes'
+     */
+    readonly durationMinutes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EngineerName'
+     */
+    readonly engineerName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,21 +96,21 @@ export namespace SakkyokukaStudioSession {
     /**
      *   property status: active
      *
-     *   display name: 'Notes'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly notes: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SessionDate'
      */
     readonly sessionDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SessionId'
-     */
-    readonly sessionId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -101,12 +129,6 @@ export namespace SakkyokukaStudioSession {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WorkId'
-     */
-    readonly workId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -128,17 +150,17 @@ export interface SakkyokukaStudioSession extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SakkyokukaStudioSession';
-  primaryKeyApiName: 'sessionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SakkyokukaStudioSession.ObjectSet;
     props: SakkyokukaStudioSession.Props;
     linksType: SakkyokukaStudioSession.Links;
     strictProps: SakkyokukaStudioSession.StrictProps;
-    requiredProps: 'sessionId';
+    requiredProps: 'entityId';
     apiName: 'SakkyokukaStudioSession';
-    description: 'A working session in the studio tied to a specific work, capturing production activity and linkage to craft-layer artifacts.';
-    displayName: 'Studio Session';
+    description: 'A recording or production session conducted in the studio for a specific work.';
+    displayName: 'Sakkyokuka Studio Session';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +168,25 @@ export interface SakkyokukaStudioSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentWork: $ObjectMetadata.Link<SakkyokukaWork, false>;
+      relatedWorks: $ObjectMetadata.Link<SakkyokukaWork, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sessionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,9 +196,27 @@ export interface SakkyokukaStudioSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DurationMinutes'
+       */
+      durationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EngineerName'
+       */
+      engineerName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,21 +238,21 @@ export interface SakkyokukaStudioSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Notes'
+       *   display name: 'OntologyVerificationState'
        */
-      notes: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SessionDate'
        */
       sessionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SessionId'
-       */
-      sessionId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,16 +271,10 @@ export interface SakkyokukaStudioSession extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WorkId'
-       */
-      workId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.SakkyokukaStudioSession';
     status: 'ACTIVE';
-    titleProperty: 'sessionId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +284,7 @@ export const SakkyokukaStudioSession = {
   type: 'object',
   apiName: 'SakkyokukaStudioSession',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sessionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SakkyokukaStudioSession',

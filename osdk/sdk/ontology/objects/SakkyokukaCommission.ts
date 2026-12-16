@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SakkyokukaWork } from './SakkyokukaWork.js';
+import type { SakkyokukaDelivery } from './SakkyokukaDelivery.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,20 +18,24 @@ import type {
 
 export namespace SakkyokukaCommission {
   export type PropertyKeys =
-    | 'budgetAmount'
-    | 'commissionId'
+    | 'canonicalTargetId'
+    | 'commissionerName'
     | 'createdAt'
     | 'deadline'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
+    | 'feeAmount'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'requestedRights'
-    | 'requesterName'
     | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly deliveries: SakkyokukaDelivery.ObjectSet;
     readonly targetedWorks: SakkyokukaWork.ObjectSet;
   }
 
@@ -38,15 +43,15 @@ export namespace SakkyokukaCommission {
     /**
      *   property status: active
      *
-     *   display name: 'BudgetAmount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly budgetAmount: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CommissionId'
+     *   display name: 'CommissionerName'
      */
-    readonly commissionId: $PropType['string'];
+    readonly commissionerName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +73,21 @@ export namespace SakkyokukaCommission {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FeeAmount'
+     */
+    readonly feeAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +97,21 @@ export namespace SakkyokukaCommission {
     /**
      *   property status: active
      *
-     *   display name: 'RequestedRights'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requestedRights: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequesterName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requesterName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequestedRights'
+     */
+    readonly requestedRights: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,17 +151,17 @@ export interface SakkyokukaCommission extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SakkyokukaCommission';
-  primaryKeyApiName: 'commissionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SakkyokukaCommission.ObjectSet;
     props: SakkyokukaCommission.Props;
     linksType: SakkyokukaCommission.Links;
     strictProps: SakkyokukaCommission.StrictProps;
-    requiredProps: 'commissionId';
+    requiredProps: 'entityId';
     apiName: 'SakkyokukaCommission';
-    description: "An incoming commission request that must be matched against the studio's rights holdings and work catalog.";
-    displayName: 'Commission Order';
+    description: 'An accepted commission or order from a commissioning party for a specific work, matched against rights holdings.';
+    displayName: 'Sakkyokuka Commission';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +169,31 @@ export interface SakkyokukaCommission extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      deliveries: $ObjectMetadata.Link<SakkyokukaDelivery, true>;
       targetedWorks: $ObjectMetadata.Link<SakkyokukaWork, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'commissionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BudgetAmount'
+       *   display name: 'CanonicalTargetId'
        */
-      budgetAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CommissionId'
+       *   display name: 'CommissionerName'
        */
-      commissionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      commissionerName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +215,21 @@ export interface SakkyokukaCommission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FeeAmount'
+       */
+      feeAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +239,21 @@ export interface SakkyokukaCommission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RequestedRights'
+       *   display name: 'OntologyVerificationState'
        */
-      requestedRights: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequesterName'
+       *   display name: 'RepositoryAnchorId'
        */
-      requesterName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequestedRights'
+       */
+      requestedRights: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +275,7 @@ export interface SakkyokukaCommission extends $ObjectTypeDefinition {
     };
     rid: 'ri.SakkyokukaCommission';
     status: 'ACTIVE';
-    titleProperty: 'commissionId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +285,7 @@ export const SakkyokukaCommission = {
   type: 'object',
   apiName: 'SakkyokukaCommission',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'commissionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SakkyokukaCommission',

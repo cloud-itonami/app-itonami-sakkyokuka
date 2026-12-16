@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-sakkyokuka under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,24 @@ export const objSakkyokukaWork = defineObject({
   apiName: "SakkyokukaWork",
   displayName: "Sakkyokuka Work",
   pluralDisplayName: "Sakkyokuka Works",
-  description: "A musical work registered in the studio ledger (works.edn), representing a composition or arrangement owned or managed by the studio.",
-  primaryKeyPropertyApiName: "workId",
-  titlePropertyApiName: "workId",
+  description: "A registered musical work in the studio ledger, representing a composition or arrangement held by the studio.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    workId: str(),
+    entityId: str(),
     title: str(),
     genre: str(),
-    creationDate: ts(),
     durationSeconds: int(),
-    isRegistered: bool(),
-    commissionId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    registeredAt: ts(),
+    isArchived: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,74 +153,26 @@ export const objSakkyokukaWork = defineObject({
 
 export const objSakkyokukaRightsHolding = defineObject({
   apiName: "SakkyokukaRightsHolding",
-  displayName: "Rights Holding",
-  pluralDisplayName: "Rights Holdings",
-  description: "A specific right the studio holds over a work, including scope, territory, and exclusivity terms.",
-  primaryKeyPropertyApiName: "holdingId",
-  titlePropertyApiName: "holdingId",
+  displayName: "Sakkyokuka Rights Holding",
+  pluralDisplayName: "Sakkyokuka Rights Holdings",
+  description: "A specific right (e.g., performance, reproduction, sync) held by the studio over a particular work.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    holdingId: str(),
+    entityId: str(),
     rightType: str(),
     territory: str(),
-    startDate: ts(),
-    endDate: ts(),
+    acquiredAt: ts(),
+    expiresAt: ts(),
     isExclusive: bool(),
-    workId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSakkyokukaDelivery = defineObject({
-  apiName: "SakkyokukaDelivery",
-  displayName: "Delivery Record",
-  pluralDisplayName: "Delivery Records",
-  description: "A record of what has been delivered to whom and under what terms, forming the outbound side of the ledger.",
-  primaryKeyPropertyApiName: "deliveryId",
-  titlePropertyApiName: "deliveryId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    deliveryId: str(),
-    recipientName: str(),
-    deliveryDate: ts(),
-    format: str(),
-    licenseScope: str(),
-    isConfirmed: bool(),
-    workId: str(),
-    holdingId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSakkyokukaCommission = defineObject({
-  apiName: "SakkyokukaCommission",
-  displayName: "Commission Order",
-  pluralDisplayName: "Commission Orders",
-  description: "An incoming commission request that must be matched against the studio's rights holdings and work catalog.",
-  primaryKeyPropertyApiName: "commissionId",
-  titlePropertyApiName: "commissionId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    commissionId: str(),
-    requesterName: str(),
-    requestedRights: str(),
-    deadline: ts(),
-    budgetAmount: dbl(),
-    status: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -182,23 +180,80 @@ export const objSakkyokukaCommission = defineObject({
 
 export const objSakkyokukaStudioSession = defineObject({
   apiName: "SakkyokukaStudioSession",
-  displayName: "Studio Session",
-  pluralDisplayName: "Studio Sessions",
-  description: "A working session in the studio tied to a specific work, capturing production activity and linkage to craft-layer artifacts.",
-  primaryKeyPropertyApiName: "sessionId",
-  titlePropertyApiName: "sessionId",
+  displayName: "Sakkyokuka Studio Session",
+  pluralDisplayName: "Sakkyokuka Studio Sessions",
+  description: "A recording or production session conducted in the studio for a specific work.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    sessionId: str(),
+    entityId: str(),
     sessionDate: ts(),
     sessionType: str(),
-    notes: str(),
+    durationMinutes: int(),
+    engineerName: str(),
     isCompleted: bool(),
-    workId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSakkyokukaDelivery = defineObject({
+  apiName: "SakkyokukaDelivery",
+  displayName: "Sakkyokuka Delivery",
+  pluralDisplayName: "Sakkyokuka Deliverys",
+  description: "A record of a delivery made by the studio to a commissioning party for a specific work.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    deliveryDate: ts(),
+    format: str(),
+    quantity: int(),
+    isConfirmed: bool(),
+    notes: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSakkyokukaCommission = defineObject({
+  apiName: "SakkyokukaCommission",
+  displayName: "Sakkyokuka Commission",
+  pluralDisplayName: "Sakkyokuka Commissions",
+  description: "An accepted commission or order from a commissioning party for a specific work, matched against rights holdings.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    commissionerName: str(),
+    requestedRights: str(),
+    feeAmount: dbl(),
+    deadline: ts(),
+    status: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -224,53 +279,7 @@ export const linkWorkHasRightsHolding = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "workId",
-});
-
-export const linkWorkHasDelivery = defineLink({
-  apiName: "workHasDelivery",
-  one: {
-    object: objSakkyokukaWork,
-    metadata: {
-      apiName: "deliveries",
-      displayName: "deliveries",
-      pluralDisplayName: "deliveries",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSakkyokukaDelivery,
-    metadata: {
-      apiName: "parentWork",
-      displayName: "parentWork",
-      pluralDisplayName: "parentWork",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "workId",
-});
-
-export const linkCommissionTargetsWork = defineLink({
-  apiName: "commissionTargetsWork",
-  one: {
-    object: objSakkyokukaCommission,
-    metadata: {
-      apiName: "targetedWorks",
-      displayName: "targetedWorks",
-      pluralDisplayName: "targetedWorks",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSakkyokukaWork,
-    metadata: {
-      apiName: "sourceCommission",
-      displayName: "sourceCommission",
-      pluralDisplayName: "sourceCommission",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "commissionId",
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkWorkHasStudioSession = defineLink({
@@ -293,43 +302,135 @@ export const linkWorkHasStudioSession = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "workId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkRightsHoldingCoversDelivery = defineLink({
-  apiName: "rightsHoldingCoversDelivery",
+export const linkCommissionTargetsWork = defineLink({
+  apiName: "commissionTargetsWork",
   one: {
-    object: objSakkyokukaRightsHolding,
+    object: objSakkyokukaCommission,
     metadata: {
-      apiName: "coveredDeliveries",
-      displayName: "coveredDeliveries",
-      pluralDisplayName: "coveredDeliveries",
+      apiName: "targetedWorks",
+      displayName: "targetedWorks",
+      pluralDisplayName: "targetedWorks",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSakkyokukaWork,
+    metadata: {
+      apiName: "sourceCommission",
+      displayName: "sourceCommission",
+      pluralDisplayName: "sourceCommission",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkCommissionHasDelivery = defineLink({
+  apiName: "commissionHasDelivery",
+  one: {
+    object: objSakkyokukaCommission,
+    metadata: {
+      apiName: "deliveries",
+      displayName: "deliveries",
+      pluralDisplayName: "deliveries",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSakkyokukaDelivery,
     metadata: {
-      apiName: "sourceRightsHolding",
-      displayName: "sourceRightsHolding",
-      pluralDisplayName: "sourceRightsHolding",
+      apiName: "sourceCommission",
+      displayName: "sourceCommission",
+      pluralDisplayName: "sourceCommission",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "holdingId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkStudioSessionBelongsToWork = defineLink({
+  apiName: "studioSessionBelongsToWork",
+  one: {
+    object: objSakkyokukaStudioSession,
+    metadata: {
+      apiName: "relatedWorks",
+      displayName: "relatedWorks",
+      pluralDisplayName: "relatedWorks",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSakkyokukaWork,
+    metadata: {
+      apiName: "sourceSession",
+      displayName: "sourceSession",
+      pluralDisplayName: "sourceSession",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "sakkyokukaCommissionLedgerToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "sakkyokukaCommissionLedgerGovernedRecords",
+      displayName: "sakkyokukaCommissionLedgerGovernedRecords",
+      pluralDisplayName: "sakkyokukaCommissionLedgerGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSakkyokukaWork,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "sakkyokukaCommissionLedgerToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "sakkyokukaCommissionLedgerDomainItems",
+      displayName: "sakkyokukaCommissionLedgerDomainItems",
+      pluralDisplayName: "sakkyokukaCommissionLedgerDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSakkyokukaWork,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterNewWork = defineCreateObjectAction({
   objectType: objSakkyokukaWork,
   apiName: "register-new-work",
   displayName: "Register New Work",
-  description: "Registers a new musical work into the studio ledger with initial metadata and rights status.",
+  description: "Registers a new musical work into the studio ledger with title, genre, duration, and registration timestamp.",
   status: "active",
   parameterConfiguration: {
-    workId: reqStr(),
+    entityId: reqStr(),
     title: reqStr(),
     genre: reqStr(),
-    creationDate: reqTs(),
+    durationSeconds: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -342,51 +443,13 @@ export const actionGrantRightsHolding = defineCreateObjectAction({
   objectType: objSakkyokukaRightsHolding,
   apiName: "grant-rights-holding",
   displayName: "Grant Rights Holding",
-  description: "Records a new rights holding against an existing work, specifying scope, territory, and exclusivity.",
+  description: "Records a new rights holding (performance, sync, etc.) over a specific work with territory and exclusivity details.",
   status: "active",
   parameterConfiguration: {
-    holdingId: reqStr(),
+    entityId: reqStr(),
     rightType: reqStr(),
     territory: reqStr(),
-    startDate: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRecordDelivery = defineCreateObjectAction({
-  objectType: objSakkyokukaDelivery,
-  apiName: "record-delivery",
-  displayName: "Record Delivery",
-  description: "Logs an outbound delivery of a work artifact to a recipient, linking it to the relevant rights holding.",
-  status: "active",
-  parameterConfiguration: {
-    deliveryId: reqStr(),
-    recipientName: reqStr(),
-    deliveryDate: reqTs(),
-    format: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionMatchCommissionToWork = defineCreateObjectAction({
-  objectType: objSakkyokukaCommission,
-  apiName: "match-commission-to-work",
-  displayName: "Match Commission to Work",
-  description: "Attempts to match an incoming commission against available works and rights holdings, updating commission status.",
-  status: "active",
-  parameterConfiguration: {
-    commissionId: reqStr(),
-    requesterName: reqStr(),
-    requestedRights: reqStr(),
-    deadline: reqTs(),
+    acquiredAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -399,13 +462,51 @@ export const actionLogStudioSession = defineCreateObjectAction({
   objectType: objSakkyokukaStudioSession,
   apiName: "log-studio-session",
   displayName: "Log Studio Session",
-  description: "Records a production session against a work, capturing type, date, and completion status.",
+  description: "Logs a completed studio session including session type, duration, engineer, and completion status.",
   status: "active",
   parameterConfiguration: {
-    sessionId: reqStr(),
+    entityId: reqStr(),
     sessionDate: reqTs(),
     sessionType: reqStr(),
-    notes: reqStr(),
+    durationMinutes: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRecordDelivery = defineCreateObjectAction({
+  objectType: objSakkyokukaDelivery,
+  apiName: "record-delivery",
+  displayName: "Record Delivery",
+  description: "Records a delivery made against a commission, capturing format, quantity, and confirmation status.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    deliveryDate: reqTs(),
+    format: reqStr(),
+    quantity: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionMatchCommissionToWork = defineCreateObjectAction({
+  objectType: objSakkyokukaCommission,
+  apiName: "match-commission-to-work",
+  displayName: "Match Commission to Work",
+  description: "Matches an accepted commission to a specific work in the ledger and validates that required rights holdings exist.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    commissionerName: reqStr(),
+    requestedRights: reqStr(),
+    feeAmount: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

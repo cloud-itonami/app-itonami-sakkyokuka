@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace matchCommissionToWork {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    budgetAmount: {
-      displayName: 'BudgetAmount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    commissionId: {
-      displayName: 'CommissionId';
+    commissionerName: {
+      displayName: 'CommissionerName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -32,7 +32,7 @@ export namespace matchCommissionToWork {
     deadline: {
       displayName: 'Deadline';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -41,11 +41,23 @@ export namespace matchCommissionToWork {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    feeAmount: {
+      displayName: 'FeeAmount';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -53,14 +65,20 @@ export namespace matchCommissionToWork {
       nullable: false;
       type: 'string';
     };
-    requestedRights: {
-      displayName: 'RequestedRights';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    requesterName: {
-      displayName: 'RequesterName';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    requestedRights: {
+      displayName: 'RequestedRights';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,26 +104,32 @@ export namespace matchCommissionToWork {
   };
 
   /**
-   * Attempts to match an incoming commission against available works and rights holdings, updating commission status.
+   * Matches an accepted commission to a specific work in the ledger and validates that required rights holdings exist.
    */
   export interface Params {
-    readonly budgetAmount?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly commissionId: ActionParam.PrimitiveType<'string'>;
+    readonly commissionerName: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly deadline: ActionParam.PrimitiveType<'timestamp'>;
+    readonly deadline?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly feeAmount: ActionParam.PrimitiveType<'double'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly requestedRights: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly requesterName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly requestedRights: ActionParam.PrimitiveType<'string'>;
 
     readonly status?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -117,7 +141,7 @@ export namespace matchCommissionToWork {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Attempts to match an incoming commission against available works and rights holdings, updating commission status.
+     * Matches an accepted commission to a specific work in the ledger and validates that required rights holdings exist.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: matchCommissionToWork.Params,
@@ -132,21 +156,24 @@ export namespace matchCommissionToWork {
 }
 
 /**
- * Attempts to match an incoming commission against available works and rights holdings, updating commission status.
+ * Matches an accepted commission to a specific work in the ledger and validates that required rights holdings exist.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [budgetAmount]
- * @param {ActionParam.PrimitiveType<"string">} commissionId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} commissionerName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} deadline
+ * @param {ActionParam.PrimitiveType<"timestamp">} [deadline]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"double">} feeAmount
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} requestedRights
- * @param {ActionParam.PrimitiveType<"string">} requesterName
  * @param {ActionParam.PrimitiveType<"string">} [status]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace matchCommissionToWork {
 export interface matchCommissionToWork extends ActionDefinition<matchCommissionToWork.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'matchCommissionToWork';
-    description: 'Attempts to match an incoming commission against available works and rights holdings, updating commission status.';
+    description: 'Matches an accepted commission to a specific work in the ledger and validates that required rights holdings exist.';
     displayName: 'Match Commission to Work';
     modifiedEntities: {
       SakkyokukaCommission: {

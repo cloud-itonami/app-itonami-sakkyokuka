@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerNewWork {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    commissionId: {
-      displayName: 'CommissionId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -23,16 +23,10 @@ export namespace registerNewWork {
       nullable: false;
       type: 'timestamp';
     };
-    creationDate: {
-      displayName: 'CreationDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
     durationSeconds: {
       displayName: 'DurationSeconds';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
     };
     egressPermitted: {
@@ -40,6 +34,12 @@ export namespace registerNewWork {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,11 +59,29 @@ export namespace registerNewWork {
       nullable: false;
       type: 'string';
     };
-    isRegistered: {
-      displayName: 'IsRegistered';
+    isArchived: {
+      displayName: 'IsArchived';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     title: {
       displayName: 'Title';
@@ -83,27 +101,21 @@ export namespace registerNewWork {
       nullable: false;
       type: 'string';
     };
-    workId: {
-      displayName: 'WorkId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Registers a new musical work into the studio ledger with initial metadata and rights status.
+   * Registers a new musical work into the studio ledger with title, genre, duration, and registration timestamp.
    */
   export interface Params {
-    readonly commissionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly creationDate: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly durationSeconds?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly durationSeconds: ActionParam.PrimitiveType<'integer'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -111,21 +123,25 @@ export namespace registerNewWork {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isRegistered?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isArchived?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly title: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly workId: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new musical work into the studio ledger with initial metadata and rights status.
+     * Registers a new musical work into the studio ledger with title, genre, duration, and registration timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerNewWork.Params,
@@ -140,30 +156,32 @@ export namespace registerNewWork {
 }
 
 /**
- * Registers a new musical work into the studio ledger with initial metadata and rights status.
+ * Registers a new musical work into the studio ledger with title, genre, duration, and registration timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [commissionId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} creationDate
- * @param {ActionParam.PrimitiveType<"integer">} [durationSeconds]
+ * @param {ActionParam.PrimitiveType<"integer">} durationSeconds
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} genre
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isRegistered]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isArchived]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} workId
  */
 export interface registerNewWork extends ActionDefinition<registerNewWork.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerNewWork';
-    description: 'Registers a new musical work into the studio ledger with initial metadata and rights status.';
+    description: 'Registers a new musical work into the studio ledger with title, genre, duration, and registration timestamp.';
     displayName: 'Register New Work';
     modifiedEntities: {
       SakkyokukaWork: {
