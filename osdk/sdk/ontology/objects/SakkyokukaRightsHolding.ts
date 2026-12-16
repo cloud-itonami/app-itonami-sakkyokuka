@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SakkyokukaWork } from './SakkyokukaWork.js';
-import type { SakkyokukaDelivery } from './SakkyokukaDelivery.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +17,39 @@ import type {
 
 export namespace SakkyokukaRightsHolding {
   export type PropertyKeys =
+    | 'acquiredAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'endDate'
+    | 'entityId'
     | 'executionMode'
+    | 'expiresAt'
     | 'governanceStatus'
-    | 'holdingId'
     | 'isExclusive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'rightType'
-    | 'startDate'
     | 'territory'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'workId';
+    | 'validationDigest';
 
   export interface Links {
-    readonly coveredDeliveries: SakkyokukaDelivery.ObjectSet;
     readonly parentWork: $SingleLinkAccessor<SakkyokukaWork>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AcquiredAt'
+     */
+    readonly acquiredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,9 +65,9 @@ export namespace SakkyokukaRightsHolding {
     /**
      *   property status: active
      *
-     *   display name: 'EndDate'
+     *   display name: 'EntityId'
      */
-    readonly endDate: $PropType['timestamp'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -65,15 +77,15 @@ export namespace SakkyokukaRightsHolding {
     /**
      *   property status: active
      *
-     *   display name: 'GovernanceStatus'
+     *   display name: 'ExpiresAt'
      */
-    readonly governanceStatus: $PropType['string'] | undefined;
+    readonly expiresAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HoldingId'
+     *   display name: 'GovernanceStatus'
      */
-    readonly holdingId: $PropType['string'];
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,15 +95,21 @@ export namespace SakkyokukaRightsHolding {
     /**
      *   property status: active
      *
-     *   display name: 'RightType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly rightType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RightType'
+     */
+    readonly rightType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,12 +128,6 @@ export namespace SakkyokukaRightsHolding {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WorkId'
-     */
-    readonly workId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,17 +149,17 @@ export interface SakkyokukaRightsHolding extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SakkyokukaRightsHolding';
-  primaryKeyApiName: 'holdingId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SakkyokukaRightsHolding.ObjectSet;
     props: SakkyokukaRightsHolding.Props;
     linksType: SakkyokukaRightsHolding.Links;
     strictProps: SakkyokukaRightsHolding.StrictProps;
-    requiredProps: 'holdingId';
+    requiredProps: 'entityId';
     apiName: 'SakkyokukaRightsHolding';
-    description: 'A specific right the studio holds over a work, including scope, territory, and exclusivity terms.';
-    displayName: 'Rights Holding';
+    description: 'A specific right (e.g., performance, reproduction, sync) held by the studio over a particular work.';
+    displayName: 'Sakkyokuka Rights Holding';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +167,30 @@ export interface SakkyokukaRightsHolding extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredDeliveries: $ObjectMetadata.Link<SakkyokukaDelivery, true>;
       parentWork: $ObjectMetadata.Link<SakkyokukaWork, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'holdingId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AcquiredAt'
+       */
+      acquiredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,9 +206,9 @@ export interface SakkyokukaRightsHolding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EndDate'
+       *   display name: 'EntityId'
        */
-      endDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,15 +218,15 @@ export interface SakkyokukaRightsHolding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernanceStatus'
+       *   display name: 'ExpiresAt'
        */
-      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      expiresAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HoldingId'
+       *   display name: 'GovernanceStatus'
        */
-      holdingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,15 +236,21 @@ export interface SakkyokukaRightsHolding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RightType'
+       *   display name: 'OntologyVerificationState'
        */
-      rightType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      startDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RightType'
+       */
+      rightType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,16 +269,10 @@ export interface SakkyokukaRightsHolding extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WorkId'
-       */
-      workId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.SakkyokukaRightsHolding';
     status: 'ACTIVE';
-    titleProperty: 'holdingId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +282,7 @@ export const SakkyokukaRightsHolding = {
   type: 'object',
   apiName: 'SakkyokukaRightsHolding',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'holdingId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SakkyokukaRightsHolding',

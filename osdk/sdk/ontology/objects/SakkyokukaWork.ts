@@ -2,9 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SakkyokukaRightsHolding } from './SakkyokukaRightsHolding.js';
-import type { SakkyokukaDelivery } from './SakkyokukaDelivery.js';
-import type { SakkyokukaCommission } from './SakkyokukaCommission.js';
 import type { SakkyokukaStudioSession } from './SakkyokukaStudioSession.js';
+import type { SakkyokukaCommission } from './SakkyokukaCommission.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,24 +21,28 @@ import type {
 
 export namespace SakkyokukaWork {
   export type PropertyKeys =
-    | 'commissionId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'creationDate'
     | 'durationSeconds'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'genre'
     | 'governanceStatus'
-    | 'isRegistered'
+    | 'isArchived'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'title'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'workId';
+    | 'validationDigest';
 
   export interface Links {
-    readonly deliveries: SakkyokukaDelivery.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly rightsHoldings: SakkyokukaRightsHolding.ObjectSet;
     readonly sourceCommission: $SingleLinkAccessor<SakkyokukaCommission>;
+    readonly sourceSession: $SingleLinkAccessor<SakkyokukaStudioSession>;
     readonly studioSessions: SakkyokukaStudioSession.ObjectSet;
   }
 
@@ -45,21 +50,15 @@ export namespace SakkyokukaWork {
     /**
      *   property status: active
      *
-     *   display name: 'CommissionId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commissionId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CreationDate'
-     */
-    readonly creationDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -72,6 +71,12 @@ export namespace SakkyokukaWork {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -93,9 +98,27 @@ export namespace SakkyokukaWork {
     /**
      *   property status: active
      *
-     *   display name: 'IsRegistered'
+     *   display name: 'IsArchived'
      */
-    readonly isRegistered: $PropType['boolean'] | undefined;
+    readonly isArchived: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,12 +137,6 @@ export namespace SakkyokukaWork {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WorkId'
-     */
-    readonly workId: $PropType['string'];
   }
   export type StrictProps = Props;
 
@@ -141,16 +158,16 @@ export interface SakkyokukaWork extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SakkyokukaWork';
-  primaryKeyApiName: 'workId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SakkyokukaWork.ObjectSet;
     props: SakkyokukaWork.Props;
     linksType: SakkyokukaWork.Links;
     strictProps: SakkyokukaWork.StrictProps;
-    requiredProps: 'workId';
+    requiredProps: 'entityId';
     apiName: 'SakkyokukaWork';
-    description: 'A musical work registered in the studio ledger (works.edn), representing a composition or arrangement owned or managed by the studio.';
+    description: 'A registered musical work in the studio ledger, representing a composition or arrangement held by the studio.';
     displayName: 'Sakkyokuka Work';
     icon: {
       type: 'blueprint';
@@ -159,39 +176,35 @@ export interface SakkyokukaWork extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      deliveries: $ObjectMetadata.Link<SakkyokukaDelivery, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       rightsHoldings: $ObjectMetadata.Link<SakkyokukaRightsHolding, true>;
       sourceCommission: $ObjectMetadata.Link<SakkyokukaCommission, false>;
+      sourceSession: $ObjectMetadata.Link<SakkyokukaStudioSession, false>;
       studioSessions: $ObjectMetadata.Link<SakkyokukaStudioSession, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'workId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CommissionId'
+       *   display name: 'CanonicalTargetId'
        */
-      commissionId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CreationDate'
-       */
-      creationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,6 +217,12 @@ export interface SakkyokukaWork extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,9 +244,27 @@ export interface SakkyokukaWork extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRegistered'
+       *   display name: 'IsArchived'
        */
-      isRegistered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isArchived: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,16 +283,10 @@ export interface SakkyokukaWork extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WorkId'
-       */
-      workId: $PropertyDef<'string', 'non-nullable', 'single'>;
     };
     rid: 'ri.SakkyokukaWork';
     status: 'ACTIVE';
-    titleProperty: 'workId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -265,7 +296,7 @@ export const SakkyokukaWork = {
   type: 'object',
   apiName: 'SakkyokukaWork',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'workId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SakkyokukaWork',

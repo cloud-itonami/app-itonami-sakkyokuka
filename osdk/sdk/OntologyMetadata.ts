@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/sakkyokuka-studio-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/sakkyokuka-commission-ledger-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-sakkyokuka-v1';
 /**

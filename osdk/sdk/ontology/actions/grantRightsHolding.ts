@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace grantRightsHolding {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    acquiredAt: {
+      displayName: 'AcquiredAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,11 +35,11 @@ export namespace grantRightsHolding {
       nullable: false;
       type: 'boolean';
     };
-    endDate: {
-      displayName: 'EndDate';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -35,14 +47,14 @@ export namespace grantRightsHolding {
       nullable: false;
       type: 'string';
     };
+    expiresAt: {
+      displayName: 'ExpiresAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    holdingId: {
-      displayName: 'HoldingId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,17 +65,23 @@ export namespace grantRightsHolding {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     rightType: {
       displayName: 'RightType';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    startDate: {
-      displayName: 'StartDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
     };
     territory: {
       displayName: 'Territory';
@@ -83,49 +101,47 @@ export namespace grantRightsHolding {
       nullable: false;
       type: 'string';
     };
-    workId: {
-      displayName: 'WorkId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
   };
 
   /**
-   * Records a new rights holding against an existing work, specifying scope, territory, and exclusivity.
+   * Records a new rights holding (performance, sync, etc.) over a specific work with territory and exclusivity details.
    */
   export interface Params {
+    readonly acquiredAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly endDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+    readonly expiresAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly holdingId: ActionParam.PrimitiveType<'string'>;
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isExclusive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly rightType: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly startDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly rightType: ActionParam.PrimitiveType<'string'>;
 
     readonly territory: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly workId?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a new rights holding against an existing work, specifying scope, territory, and exclusivity.
+     * Records a new rights holding (performance, sync, etc.) over a specific work with territory and exclusivity details.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: grantRightsHolding.Params,
@@ -140,30 +156,32 @@ export namespace grantRightsHolding {
 }
 
 /**
- * Records a new rights holding against an existing work, specifying scope, territory, and exclusivity.
+ * Records a new rights holding (performance, sync, etc.) over a specific work with territory and exclusivity details.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} acquiredAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} [endDate]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [expiresAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} holdingId
  * @param {ActionParam.PrimitiveType<"boolean">} [isExclusive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} rightType
- * @param {ActionParam.PrimitiveType<"timestamp">} startDate
  * @param {ActionParam.PrimitiveType<"string">} territory
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [workId]
  */
 export interface grantRightsHolding extends ActionDefinition<grantRightsHolding.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'grantRightsHolding';
-    description: 'Records a new rights holding against an existing work, specifying scope, territory, and exclusivity.';
+    description: 'Records a new rights holding (performance, sync, etc.) over a specific work with territory and exclusivity details.';
     displayName: 'Grant Rights Holding';
     modifiedEntities: {
       SakkyokukaRightsHolding: {

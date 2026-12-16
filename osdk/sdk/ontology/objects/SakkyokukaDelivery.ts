@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SakkyokukaWork } from './SakkyokukaWork.js';
-import type { SakkyokukaRightsHolding } from './SakkyokukaRightsHolding.js';
+import type { SakkyokukaCommission } from './SakkyokukaCommission.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,27 +17,33 @@ import type {
 
 export namespace SakkyokukaDelivery {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'deliveryDate'
-    | 'deliveryId'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'format'
     | 'governanceStatus'
-    | 'holdingId'
     | 'isConfirmed'
-    | 'licenseScope'
-    | 'recipientName'
+    | 'notes'
+    | 'ontologyVerificationState'
+    | 'quantity'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'workId';
+    | 'validationDigest';
 
   export interface Links {
-    readonly parentWork: $SingleLinkAccessor<SakkyokukaWork>;
-    readonly sourceRightsHolding: $SingleLinkAccessor<SakkyokukaRightsHolding>;
+    readonly sourceCommission: $SingleLinkAccessor<SakkyokukaCommission>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,15 +59,15 @@ export namespace SakkyokukaDelivery {
     /**
      *   property status: active
      *
-     *   display name: 'DeliveryId'
-     */
-    readonly deliveryId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -84,27 +89,33 @@ export namespace SakkyokukaDelivery {
     /**
      *   property status: active
      *
-     *   display name: 'HoldingId'
-     */
-    readonly holdingId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IsConfirmed'
      */
     readonly isConfirmed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseScope'
+     *   display name: 'Notes'
      */
-    readonly licenseScope: $PropType['string'] | undefined;
+    readonly notes: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecipientName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recipientName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Quantity'
+     */
+    readonly quantity: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,12 +128,6 @@ export namespace SakkyokukaDelivery {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WorkId'
-     */
-    readonly workId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,17 +149,17 @@ export interface SakkyokukaDelivery extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SakkyokukaDelivery';
-  primaryKeyApiName: 'deliveryId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SakkyokukaDelivery.ObjectSet;
     props: SakkyokukaDelivery.Props;
     linksType: SakkyokukaDelivery.Links;
     strictProps: SakkyokukaDelivery.StrictProps;
-    requiredProps: 'deliveryId';
+    requiredProps: 'entityId';
     apiName: 'SakkyokukaDelivery';
-    description: 'A record of what has been delivered to whom and under what terms, forming the outbound side of the ledger.';
-    displayName: 'Delivery Record';
+    description: 'A record of a delivery made by the studio to a commissioning party for a specific work.';
+    displayName: 'Sakkyokuka Delivery';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,19 +167,24 @@ export interface SakkyokukaDelivery extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentWork: $ObjectMetadata.Link<SakkyokukaWork, false>;
-      sourceRightsHolding: $ObjectMetadata.Link<SakkyokukaRightsHolding, false>;
+      sourceCommission: $ObjectMetadata.Link<SakkyokukaCommission, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'deliveryId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +200,15 @@ export interface SakkyokukaDelivery extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeliveryId'
-       */
-      deliveryId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,27 +230,33 @@ export interface SakkyokukaDelivery extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HoldingId'
-       */
-      holdingId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IsConfirmed'
        */
       isConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseScope'
+       *   display name: 'Notes'
        */
-      licenseScope: $PropertyDef<'string', 'nullable', 'single'>;
+      notes: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecipientName'
+       *   display name: 'OntologyVerificationState'
        */
-      recipientName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Quantity'
+       */
+      quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -253,16 +269,10 @@ export interface SakkyokukaDelivery extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WorkId'
-       */
-      workId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.SakkyokukaDelivery';
     status: 'ACTIVE';
-    titleProperty: 'deliveryId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -272,7 +282,7 @@ export const SakkyokukaDelivery = {
   type: 'object',
   apiName: 'SakkyokukaDelivery',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'deliveryId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SakkyokukaDelivery',

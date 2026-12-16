@@ -2,7 +2,7 @@
   "actionTypes": {
     "grant-rights-holding": {
       "apiName": "grant-rights-holding",
-      "description": "Records a new rights holding against an existing work, specifying scope, territory, and exclusivity.",
+      "description": "Records a new rights holding (performance, sync, etc.) over a specific work with territory and exclusivity details.",
       "displayName": "Grant Rights Holding",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "acquiredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AcquiredAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -29,13 +47,13 @@
           "required": true,
           "typeClasses": []
         },
-        "endDate": {
+        "entityId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "EndDate",
-          "required": false,
+          "displayName": "EntityId",
+          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -64,6 +82,15 @@
               }
             }
           }
+        },
+        "expiresAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExpiresAt",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -100,15 +127,6 @@
             }
           }
         },
-        "holdingId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "HoldingId",
-          "required": true,
-          "typeClasses": []
-        },
         "isExclusive": {
           "dataType": {
             "type": "boolean"
@@ -118,21 +136,30 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "rightType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "RightType",
-          "required": true,
-          "typeClasses": []
-        },
-        "startDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "StartDate",
           "required": true,
           "typeClasses": []
         },
@@ -162,15 +189,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "workId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "WorkId",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.grant-rights-holding",
@@ -178,7 +196,7 @@
     },
     "log-studio-session": {
       "apiName": "log-studio-session",
-      "description": "Records a production session against a work, capturing type, date, and completion status.",
+      "description": "Logs a completed studio session including session type, duration, engineer, and completion status.",
       "displayName": "Log Studio Session",
       "operations": [
         {
@@ -187,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -196,12 +223,39 @@
           "required": true,
           "typeClasses": []
         },
+        "durationMinutes": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DurationMinutes",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "engineerName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EngineerName",
+          "required": false,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -276,13 +330,22 @@
           "required": false,
           "typeClasses": []
         },
-        "notes": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Notes",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sessionDate": {
@@ -291,15 +354,6 @@
           },
           "description": "",
           "displayName": "SessionDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "sessionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SessionId",
           "required": true,
           "typeClasses": []
         },
@@ -329,15 +383,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "workId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "WorkId",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.log-studio-session",
@@ -345,7 +390,7 @@
     },
     "match-commission-to-work": {
       "apiName": "match-commission-to-work",
-      "description": "Attempts to match an incoming commission against available works and rights holdings, updating commission status.",
+      "description": "Matches an accepted commission to a specific work in the ledger and validates that required rights holdings exist.",
       "displayName": "Match Commission to Work",
       "operations": [
         {
@@ -354,21 +399,21 @@
         }
       ],
       "parameters": {
-        "budgetAmount": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "BudgetAmount",
-          "required": false,
-          "typeClasses": []
-        },
-        "commissionId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CommissionId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "commissionerName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CommissionerName",
           "required": true,
           "typeClasses": []
         },
@@ -387,7 +432,7 @@
           },
           "description": "",
           "displayName": "Deadline",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -396,6 +441,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -425,6 +479,15 @@
               }
             }
           }
+        },
+        "feeAmount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "FeeAmount",
+          "required": true,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -461,21 +524,30 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "requestedRights": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "RequestedRights",
-          "required": true,
-          "typeClasses": []
-        },
-        "requesterName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RequesterName",
           "required": true,
           "typeClasses": []
         },
@@ -512,7 +584,7 @@
     },
     "record-delivery": {
       "apiName": "record-delivery",
-      "description": "Logs an outbound delivery of a work artifact to a recipient, linking it to the relevant rights holding.",
+      "description": "Records a delivery made against a commission, capturing format, quantity, and confirmation status.",
       "displayName": "Record Delivery",
       "operations": [
         {
@@ -521,6 +593,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -539,21 +620,21 @@
           "required": true,
           "typeClasses": []
         },
-        "deliveryId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DeliveryId",
-          "required": true,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -628,15 +709,6 @@
             }
           }
         },
-        "holdingId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "HoldingId",
-          "required": false,
-          "typeClasses": []
-        },
         "isConfirmed": {
           "dataType": {
             "type": "boolean"
@@ -646,22 +718,40 @@
           "required": false,
           "typeClasses": []
         },
-        "licenseScope": {
+        "notes": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LicenseScope",
+          "displayName": "Notes",
           "required": false,
           "typeClasses": []
         },
-        "recipientName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RecipientName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "quantity": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Quantity",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -681,15 +771,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "workId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "WorkId",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.record-delivery",
@@ -697,7 +778,7 @@
     },
     "register-new-work": {
       "apiName": "register-new-work",
-      "description": "Registers a new musical work into the studio ledger with initial metadata and rights status.",
+      "description": "Registers a new musical work into the studio ledger with title, genre, duration, and registration timestamp.",
       "displayName": "Register New Work",
       "operations": [
         {
@@ -706,12 +787,12 @@
         }
       ],
       "parameters": {
-        "commissionId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CommissionId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -724,22 +805,13 @@
           "required": true,
           "typeClasses": []
         },
-        "creationDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreationDate",
-          "required": true,
-          "typeClasses": []
-        },
         "durationSeconds": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
           "displayName": "DurationSeconds",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -748,6 +820,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -822,12 +903,39 @@
             }
           }
         },
-        "isRegistered": {
+        "isArchived": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsRegistered",
+          "displayName": "IsArchived",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -857,15 +965,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "workId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "WorkId",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.register-new-work",
@@ -874,117 +973,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-sakkyokuka under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "SakkyokukaCommission": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -999,40 +1090,48 @@
           "linkTypeRid": "ri.SakkyokukaCommission.commission-targets-work.SakkyokukaWork",
           "objectTypeApiName": "SakkyokukaWork",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "deliveries",
+          "cardinality": "MANY",
+          "displayName": "deliveries",
+          "linkTypeRid": "ri.SakkyokukaCommission.commission-has-delivery.SakkyokukaDelivery",
+          "objectTypeApiName": "SakkyokukaDelivery",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "SakkyokukaCommission",
         "datasources": [],
-        "description": "An incoming commission request that must be matched against the studio's rights holdings and work catalog.",
-        "displayName": "Commission Order",
+        "description": "An accepted commission or order from a commissioning party for a specific work, matched against rights holdings.",
+        "displayName": "Sakkyokuka Commission",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "commissionId",
+        "primaryKey": "entityId",
         "properties": {
-          "budgetAmount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "BudgetAmount",
-            "rid": "ri.SakkyokukaCommission.budgetAmount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SakkyokukaCommission.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "commissionId": {
+          "commissionerName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CommissionId",
-            "rid": "ri.SakkyokukaCommission.commissionId",
+            "displayName": "CommissionerName",
+            "rid": "ri.SakkyokukaCommission.commissionerName",
             "status": {
               "type": "active"
             },
@@ -1075,12 +1174,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SakkyokukaCommission.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.SakkyokukaCommission.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "feeAmount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "FeeAmount",
+            "rid": "ri.SakkyokukaCommission.feeAmount",
             "status": {
               "type": "active"
             },
@@ -1099,24 +1222,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requestedRights": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RequestedRights",
-            "rid": "ri.SakkyokukaCommission.requestedRights",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SakkyokukaCommission.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requesterName": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RequesterName",
-            "rid": "ri.SakkyokukaCommission.requesterName",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SakkyokukaCommission.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requestedRights": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RequestedRights",
+            "rid": "ri.SakkyokukaCommission.requestedRights",
             "status": {
               "type": "active"
             },
@@ -1162,14 +1297,14 @@
         },
         "rid": "ri.SakkyokukaCommission",
         "status": "ACTIVE",
-        "titleProperty": "commissionId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SakkyokukaDelivery": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1178,21 +1313,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentWork",
+          "apiName": "sourceCommission",
           "cardinality": "ONE",
-          "displayName": "parentWork",
-          "foreignKeyPropertyApiName": "workId",
-          "linkTypeRid": "ri.SakkyokukaWork.work-has-delivery.SakkyokukaDelivery",
-          "objectTypeApiName": "SakkyokukaWork",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "sourceRightsHolding",
-          "cardinality": "ONE",
-          "displayName": "sourceRightsHolding",
-          "foreignKeyPropertyApiName": "holdingId",
-          "linkTypeRid": "ri.SakkyokukaRightsHolding.rights-holding-covers-delivery.SakkyokukaDelivery",
-          "objectTypeApiName": "SakkyokukaRightsHolding",
+          "displayName": "sourceCommission",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SakkyokukaCommission.commission-has-delivery.SakkyokukaDelivery",
+          "objectTypeApiName": "SakkyokukaCommission",
           "status": "ACTIVE"
         }
       ],
@@ -1200,16 +1326,28 @@
         "aliases": [],
         "apiName": "SakkyokukaDelivery",
         "datasources": [],
-        "description": "A record of what has been delivered to whom and under what terms, forming the outbound side of the ledger.",
-        "displayName": "Delivery Record",
+        "description": "A record of a delivery made by the studio to a commissioning party for a specific work.",
+        "displayName": "Sakkyokuka Delivery",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "deliveryId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SakkyokukaDelivery.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1234,24 +1372,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deliveryId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DeliveryId",
-            "rid": "ri.SakkyokukaDelivery.deliveryId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SakkyokukaDelivery.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SakkyokukaDelivery.entityId",
             "status": {
               "type": "active"
             },
@@ -1294,18 +1432,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "holdingId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "HoldingId",
-            "rid": "ri.SakkyokukaDelivery.holdingId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "isConfirmed": {
             "dataType": {
               "type": "boolean"
@@ -1318,24 +1444,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "licenseScope": {
+          "notes": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LicenseScope",
-            "rid": "ri.SakkyokukaDelivery.licenseScope",
+            "displayName": "Notes",
+            "rid": "ri.SakkyokukaDelivery.notes",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recipientName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RecipientName",
-            "rid": "ri.SakkyokukaDelivery.recipientName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SakkyokukaDelivery.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "quantity": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Quantity",
+            "rid": "ri.SakkyokukaDelivery.quantity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SakkyokukaDelivery.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1365,30 +1515,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "workId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WorkId",
-            "rid": "ri.SakkyokukaDelivery.workId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SakkyokukaDelivery",
         "status": "ACTIVE",
-        "titleProperty": "deliveryId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SakkyokukaRightsHolding": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1400,17 +1538,9 @@
           "apiName": "parentWork",
           "cardinality": "ONE",
           "displayName": "parentWork",
-          "foreignKeyPropertyApiName": "workId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.SakkyokukaWork.work-has-rights-holding.SakkyokukaRightsHolding",
           "objectTypeApiName": "SakkyokukaWork",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "coveredDeliveries",
-          "cardinality": "MANY",
-          "displayName": "coveredDeliveries",
-          "linkTypeRid": "ri.SakkyokukaRightsHolding.rights-holding-covers-delivery.SakkyokukaDelivery",
-          "objectTypeApiName": "SakkyokukaDelivery",
           "status": "ACTIVE"
         }
       ],
@@ -1418,16 +1548,40 @@
         "aliases": [],
         "apiName": "SakkyokukaRightsHolding",
         "datasources": [],
-        "description": "A specific right the studio holds over a work, including scope, territory, and exclusivity terms.",
-        "displayName": "Rights Holding",
+        "description": "A specific right (e.g., performance, reproduction, sync) held by the studio over a particular work.",
+        "displayName": "Sakkyokuka Rights Holding",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "holdingId",
+        "primaryKey": "entityId",
         "properties": {
+          "acquiredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AcquiredAt",
+            "rid": "ri.SakkyokukaRightsHolding.acquiredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SakkyokukaRightsHolding.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1452,12 +1606,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "endDate": {
+          "entityId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "EndDate",
-            "rid": "ri.SakkyokukaRightsHolding.endDate",
+            "displayName": "EntityId",
+            "rid": "ri.SakkyokukaRightsHolding.entityId",
             "status": {
               "type": "active"
             },
@@ -1476,24 +1630,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governanceStatus": {
+          "expiresAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.SakkyokukaRightsHolding.governanceStatus",
+            "displayName": "ExpiresAt",
+            "rid": "ri.SakkyokukaRightsHolding.expiresAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "holdingId": {
+          "governanceStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HoldingId",
-            "rid": "ri.SakkyokukaRightsHolding.holdingId",
+            "displayName": "GovernanceStatus",
+            "rid": "ri.SakkyokukaRightsHolding.governanceStatus",
             "status": {
               "type": "active"
             },
@@ -1512,24 +1666,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rightType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RightType",
-            "rid": "ri.SakkyokukaRightsHolding.rightType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SakkyokukaRightsHolding.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startDate": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "StartDate",
-            "rid": "ri.SakkyokukaRightsHolding.startDate",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SakkyokukaRightsHolding.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rightType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RightType",
+            "rid": "ri.SakkyokukaRightsHolding.rightType",
             "status": {
               "type": "active"
             },
@@ -1571,30 +1737,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "workId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WorkId",
-            "rid": "ri.SakkyokukaRightsHolding.workId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SakkyokukaRightsHolding",
         "status": "ACTIVE",
-        "titleProperty": "holdingId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SakkyokukaStudioSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1606,8 +1760,16 @@
           "apiName": "parentWork",
           "cardinality": "ONE",
           "displayName": "parentWork",
-          "foreignKeyPropertyApiName": "workId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.SakkyokukaWork.work-has-studio-session.SakkyokukaStudioSession",
+          "objectTypeApiName": "SakkyokukaWork",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "relatedWorks",
+          "cardinality": "MANY",
+          "displayName": "relatedWorks",
+          "linkTypeRid": "ri.SakkyokukaStudioSession.studio-session-belongs-to-work.SakkyokukaWork",
           "objectTypeApiName": "SakkyokukaWork",
           "status": "ACTIVE"
         }
@@ -1616,16 +1778,28 @@
         "aliases": [],
         "apiName": "SakkyokukaStudioSession",
         "datasources": [],
-        "description": "A working session in the studio tied to a specific work, capturing production activity and linkage to craft-layer artifacts.",
-        "displayName": "Studio Session",
+        "description": "A recording or production session conducted in the studio for a specific work.",
+        "displayName": "Sakkyokuka Studio Session",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "sessionId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SakkyokukaStudioSession.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1638,12 +1812,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "durationMinutes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DurationMinutes",
+            "rid": "ri.SakkyokukaStudioSession.durationMinutes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SakkyokukaStudioSession.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "engineerName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EngineerName",
+            "rid": "ri.SakkyokukaStudioSession.engineerName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SakkyokukaStudioSession.entityId",
             "status": {
               "type": "active"
             },
@@ -1686,12 +1896,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "notes": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Notes",
-            "rid": "ri.SakkyokukaStudioSession.notes",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SakkyokukaStudioSession.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SakkyokukaStudioSession.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1704,18 +1926,6 @@
             },
             "displayName": "SessionDate",
             "rid": "ri.SakkyokukaStudioSession.sessionDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sessionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SessionId",
-            "rid": "ri.SakkyokukaStudioSession.sessionId",
             "status": {
               "type": "active"
             },
@@ -1757,30 +1967,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "workId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WorkId",
-            "rid": "ri.SakkyokukaStudioSession.workId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SakkyokukaStudioSession",
         "status": "ACTIVE",
-        "titleProperty": "sessionId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SakkyokukaWork": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1797,28 +1995,47 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "deliveries",
+          "apiName": "studioSessions",
           "cardinality": "MANY",
-          "displayName": "deliveries",
-          "linkTypeRid": "ri.SakkyokukaWork.work-has-delivery.SakkyokukaDelivery",
-          "objectTypeApiName": "SakkyokukaDelivery",
+          "displayName": "studioSessions",
+          "linkTypeRid": "ri.SakkyokukaWork.work-has-studio-session.SakkyokukaStudioSession",
+          "objectTypeApiName": "SakkyokukaStudioSession",
           "status": "ACTIVE"
         },
         {
           "apiName": "sourceCommission",
           "cardinality": "ONE",
           "displayName": "sourceCommission",
-          "foreignKeyPropertyApiName": "commissionId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.SakkyokukaCommission.commission-targets-work.SakkyokukaWork",
           "objectTypeApiName": "SakkyokukaCommission",
           "status": "ACTIVE"
         },
         {
-          "apiName": "studioSessions",
-          "cardinality": "MANY",
-          "displayName": "studioSessions",
-          "linkTypeRid": "ri.SakkyokukaWork.work-has-studio-session.SakkyokukaStudioSession",
+          "apiName": "sourceSession",
+          "cardinality": "ONE",
+          "displayName": "sourceSession",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SakkyokukaStudioSession.studio-session-belongs-to-work.SakkyokukaWork",
           "objectTypeApiName": "SakkyokukaStudioSession",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.sakkyokuka-commission-ledger-to-repository-anchor.SakkyokukaWork",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.sakkyokuka-commission-ledger-to-canonical-parent.SakkyokukaWork",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1826,7 +2043,7 @@
         "aliases": [],
         "apiName": "SakkyokukaWork",
         "datasources": [],
-        "description": "A musical work registered in the studio ledger (works.edn), representing a composition or arrangement owned or managed by the studio.",
+        "description": "A registered musical work in the studio ledger, representing a composition or arrangement held by the studio.",
         "displayName": "Sakkyokuka Work",
         "icon": {
           "color": "#2D72D2",
@@ -1834,14 +2051,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "workId",
+        "primaryKey": "entityId",
         "properties": {
-          "commissionId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CommissionId",
-            "rid": "ri.SakkyokukaWork.commissionId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SakkyokukaWork.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1854,18 +2071,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.SakkyokukaWork.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "creationDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreationDate",
-            "rid": "ri.SakkyokukaWork.creationDate",
             "status": {
               "type": "active"
             },
@@ -1890,6 +2095,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SakkyokukaWork.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SakkyokukaWork.entityId",
             "status": {
               "type": "active"
             },
@@ -1932,12 +2149,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRegistered": {
+          "isArchived": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsRegistered",
-            "rid": "ri.SakkyokukaWork.isRegistered",
+            "displayName": "IsArchived",
+            "rid": "ri.SakkyokukaWork.isArchived",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SakkyokukaWork.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.SakkyokukaWork.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SakkyokukaWork.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1979,13 +2232,70 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "workId": {
+          }
+        },
+        "rid": "ri.SakkyokukaWork",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "sakkyokukaCommissionLedgerGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "sakkyokukaCommissionLedgerGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.sakkyokuka-commission-ledger-to-repository-anchor.SakkyokukaWork",
+          "objectTypeApiName": "SakkyokukaWork",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "WorkId",
-            "rid": "ri.SakkyokukaWork.workId",
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
             "status": {
               "type": "active"
             },
@@ -1993,59 +2303,112 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.SakkyokukaWork",
+        "rid": "ri.gov.RepositoryAnchor",
         "status": "ACTIVE",
-        "titleProperty": "workId"
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "sakkyokukaCommissionLedgerDomainItems",
+          "cardinality": "MANY",
+          "displayName": "sakkyokukaCommissionLedgerDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.sakkyokuka-commission-ledger-to-canonical-parent.SakkyokukaWork",
+          "objectTypeApiName": "SakkyokukaWork",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiSakkyokuka",
-    "description": "Business-layer ontology for a composer studio that tracks works, rights holdings, deliveries, and commission matching against the craft-layer judgment engine.",
-    "displayName": "Sakkyokuka Studio Ledger",
+    "description": "Business-layer ontology for a composer studio that tracks works, rights holdings, studio sessions, deliveries, and commissions to match accepted work against held rights.",
+    "displayName": "Sakkyokuka Commission Ledger",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-sakkyokuka-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
